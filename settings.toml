@@ -38,11 +38,11 @@ max_questions_per_visit = 20   # the most questions one visitor can ask
 # US dollars for one million tokens. Look these up on your provider's page
 # for the models named in .env. Left at 0, the cost column shows 0.
 # The chat model (LLM_MODEL):
-price_per_million_input_tokens = 0.0
-price_per_million_output_tokens = 0.0
+price_per_million_input_tokens = 0.032
+price_per_million_output_tokens = 0.117
 
 # The embedding model (EMBED_MODEL):
-price_per_million_embedding_tokens = 0.0
+price_per_million_embedding_tokens = 0.01
 
 # The reranker (RERANK_MODEL), if your search uses one. Some rerankers
 # charge for each request instead of for tokens; this leaves those out.
@@ -50,5 +50,5 @@ price_per_million_rerank_tokens = 0.0
 
 # The judge (JUDGE_MODEL), from Milestone 4. If JUDGE_MODEL is blank, the
 # judge is the chat model: use the same prices as the chat model.
-price_per_million_judge_input_tokens = 0.0
-price_per_million_judge_output_tokens = 0.0
+price_per_million_judge_input_tokens = 0.032
+price_per_million_judge_output_tokens = 0.117
