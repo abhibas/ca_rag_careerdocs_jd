@@ -52,6 +52,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Say why: a **large chunk's meaning is an average of many topics**, so it matches a question less sharply, and it fills the model's input with text it does not need. A **small chunk can split a fact from its label**, so the model cannot tell what a number belongs to. Pick a size from **measured rows on your own questions**, not from a rule of thumb.
 - **How it would be said in a team:** "We chunk on sentence boundaries and tune size against the eval set."
 
+### When reading a page as a picture is worth the cost (step 4, 2026-12-18)
+- **In plain words:** Plain extraction reads the text layer of a PDF and loses the layout. A **vision model** looks at the page as a picture and can write a table out as rows. It costs a model call, time and some risk of changed text.
+- **Example from this project:** `pricing_test_report.pdf` pages 2 and 3: plain extraction wrapped 6 of 12 table rows over 3 to 4 lines and marked no table. The model gave one `|` row per line, all 12 rows with matching values. It also added one repeated sentence that is not on the page. Cost for 5 calls: about 0.0004 USD.
+- **Trade-off:** **Fidelity of tables and layout** against **money, time (about 10 seconds a page) and output that can drift** from run to run.
+- **How it can fail:** It can **add, drop or change text**, format a continued table differently, or add an empty header. Check by **comparing against plain extraction**, row by row and number by number.
+- **Interview question:** When do you use a vision model for document ingestion, and how do you control its cost and errors?
+- **My answer (my own words):** "Worth the cost when the simple approach can't accurately ingest it. It reads lines or data or breaks wrong, i.e. we lose fidelity. Sending as a picture allows us to use a vision model to capture the details of the document more accurately."
+- **A sharper version:** Say when: only for **pages whose structure carries the meaning** (tables, forms, columns) and **that questions depend on**. Add the controls: **route by detection, not by hand**, **verify the output against the text layer**, **cache the result** so each page is paid for once, and **record the model and provider** per call.
+- **How it would be said in a team:** "We route table-heavy pages to a vision model and verify them against the text layer."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**
