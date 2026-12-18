@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 5 (scoring and Row 1) built and checked: Row 1 in docs/search_rows.md (recall 0.55, precision 0.16 over 11 scored questions); retrieval_scores built; table pages frozen in page_cache/. Awaiting commit approval and the owner's explain-back. Nothing pushed. build_index.py not run.
+Step 5 (scoring and Row 1) committed (59ccac1) and the explain-back answered. Worked examples and a shared-words comparison added in docs/search_rows.md with tools/search_walkthrough.py; awaiting commit approval. Nothing pushed. build_index.py not run.
 
 ## Next step
-Owner answers the step 5 explain-back (what can keyword search do that meaning cannot?), then commit. Then the PM's step 6 work order. Do not start step 6.
+Wait for the PM: step 6 (meaning search, Row 2) work order. Do not start step 6 without it.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

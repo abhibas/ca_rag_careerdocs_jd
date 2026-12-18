@@ -62,6 +62,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Say when: only for **pages whose structure carries the meaning** (tables, forms, columns) and **that questions depend on**. Add the controls: **route by detection, not by hand**, **verify the output against the text layer**, **cache the result** so each page is paid for once, and **record the model and provider** per call.
 - **How it would be said in a team:** "We route table-heavy pages to a vision model and verify them against the text layer."
 
+### Keyword search: what it does well (step 5, 2026-12-18)
+- **In plain words:** **Keyword search** scores a chunk by the question's words it contains. **BM25** counts rare words more, repeated words with diminishing returns, and discounts long chunks. It never understands meaning.
+- **Example from this project:** Row 1 (BM25) found the expected page for 6 of 11 questions (recall 0.55, precision 0.16): all three table questions and A01, where the question's rare words ("pricing", "adopted", "plan") match. It missed A07, where the answer sits in a table row sharing only "pricing" and "tests" with the question. The starter's shared-words search also scored 6 of 11, with different winners.
+- **Trade-off:** **Exact, rare, traceable matches** (names, codes, numbers) against **no grip on reworded questions**.
+- **How it can fail:** The question and document use **different words** ("lower share who gave up" against "cut drop-off"), the question is made of **common words**, or the answer sits in a **table row** with little prose around it. A page-level score can also **overstate** success when a chunk on the right page does not hold the answer.
+- **Interview question:** What can keyword search do that embedding search cannot, and what can it not do?
+- **My answer (my own words):** "Keyword search can rank wording and prioritize, it can also do better with exactly matching numbers and is traceable?"
+- **A sharper version:** Keyword search **matches exact strings**: names, codes like V-113, numbers and rare terms, which embeddings can blur. It is **traceable**: you can list which words matched and why a chunk ranked, it is **free and deterministic**, and it needs **no model**. What it cannot do is **match meaning** when the words differ. That is why we compare it with meaning search next, and why hybrid search merges the two.
+- **How it would be said in a team:** "BM25 is the explainable baseline; embeddings cover paraphrase."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**
