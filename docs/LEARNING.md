@@ -32,6 +32,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Name each red line and what builds it: cleaning (step 2), chunking (step 3), the model-read table page (step 4). Any red line outside that list is a real bug.
 - **How it would be said in a team:** "Red is expected until each piece lands. Unexpected red stops the line."
 
+### Cleaning pages before chunking (step 2, 2026-12-18)
+- **In plain words:** Cleaning removes **text that repeats on every page and is not content** (headers, footers, page numbers, seal letters) before the text is cut into chunks. It runs once at ingestion, and the result is stored as chunks in the index, not re-done per question.
+- **Example from this project:** On the made-up test report the cleaner removed the header, `Page N of 4` and 14 seal letters, and kept `Decision: approved` on both pages. On the 28 real documents it removed **nothing**, because they have none of those patterns. Their repeated body paragraphs were kept on purpose.
+- **Trade-off:** Remove too little and **noise** sits in every chunk. Remove too much and **real content is lost**. We chose strict rules that we can explain, because losing content is the worse error.
+- **How it can fail:** A **running title that changes**, a **short repeated heading** removed by mistake, **scanned pages** with no text, or a cleaner that does nothing and looks fine because the data was already clean. Check by **comparing before and after on real pages** and confirming each expected phrase is still there.
+- **Interview question:** How do you clean documents before indexing them, and how do you know you didn't delete something that matters?
+- **My answer (my own words):** "Repeated footer takes up search space, adds noise and crowds out the other critical information. The cleaner removed nothing as the specific cleaning steps built were not found. Repeated paragraphs could have more context relevant to an answer that a simple word match might identify as repetitious. Large chunks can change meaning of the doc itself and should be evaluated more carefully."
+- **A sharper version:** A repeated footer is **identical text with no answer in it**, so it matches many questions equally and **does not help rank** any chunk. A repeated body paragraph is **real content** a question may cite, so cleaning keeps it. The cleaner removed nothing because the **three patterns it knows are absent** from these documents, and we proved nothing was lost by checking that **all 11 expected phrases** are still on their cited pages. Chunk size (your last point) is the **step 3** trade-off.
+- **How it would be said in a team:** "Boilerplate stripping at ingestion, with a recall check on the golden phrases."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**
