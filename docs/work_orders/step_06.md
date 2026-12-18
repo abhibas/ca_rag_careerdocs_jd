@@ -24,12 +24,12 @@ Say why (meaning search is the class's "before"; it has to beat the 0.55 recall 
 4. Set `search_mode = "meaning"` in `settings.toml` (that line only). Run `check_milestone_2`. Expected: the meaning-search lines pass; the improved-search line still fails (step 7). Anything else new failing: stop and report.
 5. Run `python run_eval.py --label "row2-meaning"` once. Then `python tools/leak_check.py` (results.csv and runs/ are scanned).
 6. **Row 1b:** `tools/keyword_row_pinecone.py` calls `pinecone_calls.search_by_keyword(question, 4)` for the 13 Set A questions, scores with `retrieval_scores`, 0 model calls.
-7. **Advisory answer-in-chunk:** `tools/answer_in_chunk.py`: for each answerable question, does any top-4 chunk contain `expected_phrase` (exact text, as the class check uses it)? Report for Row 1 (reuse `tools/keyword_row.py` ranking), Row 1b and Row 2. Label it advisory in the file and in `docs/search_rows.md`. A question with no phrase is n/a.
+7. **Advisory answer-in-chunk:** `tools/phrase_in_chunk.py`: for each answerable question, does any top-4 chunk contain `expected_phrase` (exact text, as the class check uses it)? Report for Row 1 (reuse `tools/keyword_row.py` ranking), Row 1b and Row 2. Label it advisory in the file and in `docs/search_rows.md`. A question with no phrase is n/a.
 8. Record in `docs/search_rows.md`: a Row 2 section and a Row 1b section in the Row 1 format (per question, per kind, duplicate slots, summary); then one comparison table: question by question, Row 1, Row 1b, Row 2 (recall by page, and answer-in-chunk yes/no). Say plainly: a one-question gap is a tie. For each question Row 2 missed, say in one line whether the answer phrase is in a retrieved chunk (page credit was wrong) or not in any (real miss). Report the share of duplicate slots in the top 4 (D26). No claim about hybrid.
 9. Working log, HANDOFF (state and next step), REVIEW_QUESTIONS (7-column format, `|` as `\|`, Asked in = engineer chat). LEARNING after the explain-back. Commit only after the owner says yes (explicit paths).
 
 ## Files you may touch
-`pipeline/retrieve.py` (`search_by_meaning` only), `settings.toml` (`search_mode` line only), `tools/keyword_row_pinecone.py` and `tools/answer_in_chunk.py` (new), `docs/search_rows.md`, `docs/working_log.md`, `docs/HANDOFF.md`, `docs/LEARNING.md`, `docs/REVIEW_QUESTIONS.md`, `results.csv` and `runs/` (written by `run_eval.py`).
+`pipeline/retrieve.py` (`search_by_meaning` only), `settings.toml` (`search_mode` line only), `tools/keyword_row_pinecone.py` and `tools/phrase_in_chunk.py` (new), `docs/search_rows.md`, `docs/working_log.md`, `docs/HANDOFF.md`, `docs/LEARNING.md`, `docs/REVIEW_QUESTIONS.md`, `results.csv` and `runs/` (written by `run_eval.py`).
 
 ## Acceptance (all must hold)
 - `build_index.py` ran once: 78 chunks stored, vector length and embed model reported.
