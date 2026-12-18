@@ -13,7 +13,9 @@ requests in `requests`. Every request to a model costs money, so a test
 run reports both.
 """
 
+import csv
 import time
+from datetime import datetime
 
 import openai
 
@@ -58,6 +60,29 @@ def costs() -> dict[str, float]:
 def estimate_cost() -> float:
     """The estimated cost of everything counted so far, in US dollars."""
     return sum(costs().values())
+
+
+CALL_LOG = config.ROOT / "runs" / "model_calls.csv"
+
+
+def _log_call(kind: str, asked_for: str, response, input_tokens: int, output_tokens: int) -> None:
+    """Add one line to runs/model_calls.csv: which model and provider really answered.
+
+    Added by the owner's request (2026-12-17): the model named in .env is not
+    always the one that answers (":floor" picks the cheapest provider), and
+    results.csv only records the name from .env. OpenRouter reports the real
+    provider in an extra "provider" field; other providers leave it blank.
+    """
+    extra = getattr(response, "model_extra", None) or {}
+    CALL_LOG.parent.mkdir(exist_ok=True)
+    new_file = not CALL_LOG.exists()
+    with open(CALL_LOG, "a", newline="") as file:
+        writer = csv.writer(file)
+        if new_file:
+            writer.writerow(["when", "kind", "asked_for", "answered_by", "provider", "input_tokens", "output_tokens"])
+        writer.writerow([datetime.now().isoformat(timespec="seconds"), kind, asked_for,
+                         getattr(response, "model", "") or "", extra.get("provider", ""),
+                         input_tokens, output_tokens])
 
 
 def _with_retries(call):
@@ -111,9 +136,13 @@ def _send(model: str, messages: list[dict], max_tokens: int | None, options: dic
     ))
     requests[counted_as] += 1
     prefix = "judge_" if counted_as == "judge" else ""
+    tokens_in = tokens_out = 0
     if response.usage:
-        usage[prefix + "input_tokens"] += response.usage.prompt_tokens or 0
-        usage[prefix + "output_tokens"] += response.usage.completion_tokens or 0
+        tokens_in = response.usage.prompt_tokens or 0
+        tokens_out = response.usage.completion_tokens or 0
+        usage[prefix + "input_tokens"] += tokens_in
+        usage[prefix + "output_tokens"] += tokens_out
+    _log_call(counted_as, model, response, tokens_in, tokens_out)
     if not response.choices:
         return ""
     return response.choices[0].message.content or ""
@@ -140,8 +169,9 @@ def embed(texts: list[str]) -> list[list[float]]:
                     for position, row in enumerate(response.data)]
         vectors += [list(row.embedding) for _, row in sorted(numbered, key=lambda pair: pair[0])]
         reported = getattr(response, "usage", None)
-        if reported:
-            usage["embedding_tokens"] += getattr(reported, "total_tokens", 0) or 0
+        embedded_tokens = (getattr(reported, "total_tokens", 0) or 0) if reported else 0
+        usage["embedding_tokens"] += embedded_tokens
+        _log_call("embedding", config.EMBED_MODEL, response, embedded_tokens, 0)
     if len(vectors) != len(texts):
         raise RuntimeError(f"Sent {len(texts)} texts to the embedding model and got {len(vectors)} vectors back.")
     return vectors
