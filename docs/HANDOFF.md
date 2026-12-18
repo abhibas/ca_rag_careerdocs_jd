@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step G built and checked, awaiting the owner's key confirmation, explain-back and commit approval. Nothing pushed.
+Step 2 (clean the pages) built and checked: clean line passes (2 of 5 on check_milestone_1); 0 lines removed on the 28 real documents. Awaiting commit approval and the owner's explain-back. Nothing pushed.
 
 ## Next step
-Owner confirms the 13 keys and answers the explain-back (what does a failing check_milestone_1 tell us now?), then commit. Then the PM's step 2 work order. Do not start step 2.
+Owner answers the step 2 explain-back, then commit. Then the PM's step 3 work order (chunking). Do not start step 3.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

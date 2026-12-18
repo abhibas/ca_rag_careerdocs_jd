@@ -15,6 +15,9 @@ project keeps working. After each change, run `python build_index.py` and
 then `python run_eval.py --label "what you changed"`.
 """
 
+import math
+import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from helpers.shapes import Page
@@ -76,6 +79,81 @@ def clean_pages(pages: list[Page]) -> list[Page]:
     Keep everything else. A line that appears on only a few pages, in the
     middle of the page, is content.
 
-    Starter version: returns the pages unchanged.
+    How it decides (plain rules, so each removal can be explained):
+
+    1. Page numbers: a line that is only "Page 3", "Page 3 of 6" or "3 of 6".
+       A bare number such as "3" or "- 3 -" counts only as the first or last
+       line of a page, because a number alone in the middle may be table data.
+    2. Runs of one-letter lines: five or more in a row (a seal or logo).
+    3. Header or footer: a line in the first two or last two lines of a page,
+       the same on at least three quarters of the pages of one document (and
+       at least three pages), short, and not ending like a sentence. The last
+       two conditions protect a body paragraph that happens to repeat.
+    Only lines that match are removed. Everything else, including any other
+    repeated line, stays.
     """
-    return pages
+    by_document: dict[str, list[Page]] = defaultdict(list)
+    for page in pages:
+        by_document[page.source].append(page)
+
+    repeated: dict[str, set[str]] = {}
+    for source, document in by_document.items():
+        repeated[source] = _repeated_edge_lines(document)
+
+    cleaned = []
+    for page in pages:
+        lines = page.text.splitlines()
+        filled = [i for i, line in enumerate(lines) if line.strip()]
+        edges = set(filled[:2]) | set(filled[-2:])
+        drop = set()
+        for i in filled:
+            text = lines[i].strip()
+            if PAGE_NUMBER_ANYWHERE.fullmatch(text):
+                drop.add(i)
+            elif i in (filled[0], filled[-1]) and PAGE_NUMBER_AT_EDGE.fullmatch(text):
+                drop.add(i)
+            elif i in edges and _normal(text) in repeated[page.source]:
+                drop.add(i)
+        drop |= _one_letter_runs(lines)
+        kept = [line for i, line in enumerate(lines) if i not in drop]
+        cleaned.append(Page(source=page.source, page=page.page, text="\n".join(kept)))
+    return cleaned
+
+
+PAGE_NUMBER_ANYWHERE = re.compile(r"(?i)page\s+\d+(\s+(of|/)\s+\d+)?|\d+\s+of\s+\d+")
+PAGE_NUMBER_AT_EDGE = re.compile(r"[-–—]?\s*\d{1,4}\s*[-–—]?")
+MIN_PAGES = 3          # a line cannot be shown to repeat on fewer pages than this
+SHARE_OF_PAGES = 0.75  # how many pages must show the line
+MAX_HEADER_LENGTH = 60
+ONE_LETTER_RUN = 5
+
+
+def _normal(line: str) -> str:
+    """The line with digits blurred and spaces tidied, so "Draft 2" and "Draft 3" compare equal."""
+    return re.sub(r"\d+", "#", " ".join(line.split()))
+
+
+def _repeated_edge_lines(document: list[Page]) -> set[str]:
+    """Short, non-sentence lines found in the first or last two lines of most pages of one document."""
+    if len(document) < MIN_PAGES:
+        return set()
+    seen = Counter()
+    for page in document:
+        lines = [line.strip() for line in page.text.splitlines() if line.strip()]
+        seen.update({_normal(line) for line in lines[:2] + lines[-2:]})
+    needed = max(MIN_PAGES, math.ceil(SHARE_OF_PAGES * len(document)))
+    return {line for line, count in seen.items()
+            if count >= needed and len(line) <= MAX_HEADER_LENGTH and not line.endswith((".", "!", "?", ":", ";"))}
+
+
+def _one_letter_runs(lines: list[str]) -> set[int]:
+    """Positions of lines that sit in a run of ONE_LETTER_RUN or more single-character lines."""
+    drop, run = set(), []
+    for i, line in enumerate(lines + [""]):
+        if len(line.strip()) == 1:
+            run.append(i)
+            continue
+        if len(run) >= ONE_LETTER_RUN:
+            drop |= set(run)
+        run = []
+    return drop

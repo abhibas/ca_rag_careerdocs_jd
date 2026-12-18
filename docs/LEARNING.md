@@ -22,6 +22,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Add the silent-pass danger: a gate that has never been seen to fail may be failing to look. Test both sides: it fails on bad input, and it passes on clean input.
 - **How it would be said in a team:** "We tested the test with a planted failure before trusting the gate."
 
+### What a failing class check tells us (step G, 2026-12-17)
+- **In plain words:** The class check for the first stage (reading documents: clean the text, cut it into chunks, read one table page through a model) has one test per piece we still have to build. A failing line before we build means "not built yet", not "something broke".
+- **Example from this project:** On the real 28 documents the check passed 1 of 5 lines: the documents loaded (38 pages, 81 chunks). Four lines failed: the three unbuilt pieces, and the empty `pages_to_read_with_model` setting.
+- **Trade-off:** A red check is a to-do list, but it only tells us a piece is missing, not that the plan is right.
+- **How it can fail:** Reading red as "broken", or going green on the made-up test pages while the real documents still fail. Run the real-document line too.
+- **Interview question:** A test suite is red at the start of a build. How do you tell expected failures from real ones?
+- **My answer (my own words):** "It failed because we haven't built those pieces yet?"
+- **A sharper version:** Name each red line and what builds it: cleaning (step 2), chunking (step 3), the model-read table page (step 4). Any red line outside that list is a real bug.
+- **How it would be said in a team:** "Red is expected until each piece lands. Unexpected red stops the line."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**
