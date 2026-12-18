@@ -46,3 +46,10 @@ Hybrid and any improvement (step 7), the answer prompt (step 8), changing chunki
 
 ## Stop point
 After the report (Code path row) and the explain-back. Do not start step 7.
+
+
+## Update 2026-12-18 (PM, chat 04): push failed (403), the plan is approved, low-effort guardrails
+- **Push.** GitHub answered 403 "denied to abhibas": the engineer's sandbox is signed in as the owner's account but its token has no write permission (read works, write does not). The engineer does not push and does not try other credentials or routes. The owner pushes `d549110:main` from their own Terminal (D37). After the owner says it is done, run `git ls-remote origin main` (read only) and check it shows d549110. Then log "M1 pushed by the owner" in the working log and HANDOFF. Part 0 of the go block is closed otherwise.
+- **`.env` is never opened, grepped or listed.** The slip (a `grep` on `.env`) is noted; no value was shown. Get the index name from the owner: the owner opens their own `.env`, reads out the PINECONE_INDEX name only (never a key), and says whether it holds anything they need. `build_index.py` deletes whatever index that name points to. If the name is not `document-assistant`, say so before running.
+- **Plan approved as written** (steps 1 to 9, the size and cost table, the caps), with one change: the owner runs this step on **Sonnet, low effort** (token budget). Steps 1 and 2 go now. Ask separately for the owner's yes before `build_index.py`.
+- **Low-effort guardrails.** Keep replies short. After any error: say the error in one line, try one fix, and if the same kind of error comes back, stop and report; no loops. Never run `build_index.py` or `run_eval.py` a second time without asking (a failed build can leave the index deleted: report that, do not retry on your own). If a count looks wrong (not 78 chunks, vector length odd, cost over the caps), stop and report before going on. If you run out of room in this chat, update HANDOFF with exactly where you stopped.
