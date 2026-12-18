@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 0 done: explain-back answered, committed (ed56627), prices committed (e6b0db7). Nothing pushed.
+Step 0 done and committed. Step 1 done: tools/leak_check.py built, tested, explain-back answered, committed. Nothing pushed.
 
 ## Next step
-Wait for the PM. No work orders exist for step 1 onward; see docs/PM_HANDOFF.md for open questions. Step 1 (docs/leak_check_requirements.md) is next once a work order exists. Local tag `pre-1` before changes.
+Wait for the PM: step G or the step 2 work order. Do not start either without a work order.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

@@ -12,6 +12,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Add the cost: a leaked key lets anyone spend your money, and in a public repo it can be scraped within minutes. A key committed once stays in git history, so it must be revoked and replaced.
 - **How it would be said in a team:** "Secrets live in the environment, not in source control."
 
+### Test the check itself (step 1, 2026-12-17)
+- **In plain words:** A check that has only ever passed proves nothing. You feed it a known bad input and confirm it fails the way you expect.
+- **Example from this project:** `tools/leak_check.py` was run on a temporary repo with a planted file (dummy term, fake key, `.env`, bad file name, PDF with the term). It exited 1, named the rule and file, and printed no secret. A missing or empty terms file also fails.
+- **Trade-off:** A little extra work now, for trust in the gate later. Tests only prove the cases you thought to plant.
+- **How it can fail:** The check passes silently when it looks at nothing: an empty terms file, a wrong path, or an unreadable PDF. A planted test that only checks the pass case misses all of these.
+- **Interview question:** How do you know a validation or gate check works?
+- **My answer (my own words):** "So we know that it will fail and the response it gives. It is pumping water through the pipes to see if anything leaks in the logic."
+- **A sharper version:** Add the silent-pass danger: a gate that has never been seen to fail may be failing to look. Test both sides: it fails on bad input, and it passes on clean input.
+- **How it would be said in a team:** "We tested the test with a planted failure before trusting the gate."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**
