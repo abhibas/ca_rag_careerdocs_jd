@@ -1,5 +1,5 @@
 # CLAUDE.md: document assistant (engineer rules)
-Version 0.4. Built for the spec in `docs/SPEC.md` (v0.6). The repo is public: nothing private goes in this file or anywhere in the repo.
+Version 0.5. Built for the spec in `docs/SPEC.md` (v0.7). The repo is public: nothing private goes in this file or anywhere in the repo.
 
 ## Goals
 - Meet every class Project 2 requirement (docs/SPEC.md section 2).
@@ -35,9 +35,9 @@ At the start of each chat and step, suggest a model and effort with one line why
 | docs/key_fixes.md, docs/search_rows.md | Question-key fixes; search row results (created when first needed) |
 
 ## Rules
-- Keep `helpers/`, `checks/`, `run_eval.py`, `compare_scores.py` and the shape of `streamlit_app.py` as they are. Fill the placeholders in `pipeline/`. Put extras in `tools/` or `docs/`.
+- Keep `helpers/`, `checks/`, `run_eval.py`, `compare_scores.py` and the shape of `streamlit_app.py` as they are. One exception: `helpers/models.py` may log the model and provider per call to `runs/model_calls.csv` (already done; no further edits there). Fill the placeholders in `pipeline/`. Put extras in `tools/` or `docs/`.
 - Questions files keep the six fixed columns. Do not put extra labels in class columns; extras live in sidecar files.
-- Run the repo in its dev container, as the template README says. Do not install anything outside it, and do not change container settings without asking.
+- Run the repo in its `.venv` (Python 3.13). Do not install anything outside it. The template's dev container stays unused; do not change it.
 - Never read, print or copy `.env`, `tools/leak_terms.local` or any key. Keys live only in `.env`; the owner types them through `setup_check.py`.
 - You see this repo only. Do not look for, read or copy anything from outside it.
 - Failure tests use a fake model reply. No network in those tests.
@@ -46,7 +46,7 @@ At the start of each chat and step, suggest a model and effort with one line why
 - Ask before anything that costs money or leaves the machine: model calls beyond a few, embedding the whole set, pushing, deploying, deleting. Say the size or cost first.
 - Stop and report if a check fails twice on the same problem, if a step needs a paid or hosted action not named in the spec, or if you are about to go outside the step.
 - Report only what you ran or read. Say what you did not verify. Flag anything large, slow or costly at once.
-- Public repo content: invented persona documents and the question files only. No files named like keys, answers or mappings. Run `python tools/leak_check.py` before any push and after any change to results or runs.
+- Public repo content: invented persona documents, the question files, our own code, and the process files listed in the work order for step 14 (a work order may add one template sample file the class check reads). Nothing else. No files named like keys, answers or mappings. Run `python tools/leak_check.py` before any push and after any change to results or runs.
 - Add a line to the README on where an AI assistant helped.
 - Keep reports short; the owner is on a token budget.
 

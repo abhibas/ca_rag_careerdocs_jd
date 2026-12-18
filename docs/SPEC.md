@@ -1,4 +1,4 @@
-# Project 2 SPEC v0.6: Document-Aware Chat Assistant (RAG)
+# Project 2 SPEC v0.7: Document-Aware Chat Assistant (RAG)
 Date 2026-12-17. Due 2027-01-03. Public copy for the class repo (`docs/SPEC.md`); the PM owns the spec and the engineer does not edit it.
 Lenses kept apart: **class** (graded) and **portfolio** (claims only after measured).
 
@@ -28,7 +28,7 @@ The brief says an improvement that does not raise the score still counts, and th
 - Runs file columns: id, question, expected_answer, answer, said_covered, cited, expected_sources, retrieved, recall, precision, checks, judge, seconds, error. results.csv: one line per run.
 - `phrase_match` is computed in `code_checks` (pipeline/score_answers.py). check_milestone_3 requires `went_wrong` to be exactly `search` or `answer`. results.csv and runs/ are committed by design (public).
 - `search_mode` accepts `shared_words`, `meaning`, `improved`. The starter's `shared_words` is a crude word count, not BM25.
-- Do not edit helpers/, checks/, run_eval.py, compare_scores.py or the shape of streamlit_app.py. Run check_milestone_1 before and after any change that touches reading.
+- Do not edit helpers/, checks/, run_eval.py, compare_scores.py or the shape of streamlit_app.py. One exception (D19): `helpers/models.py` logs the real model and provider per call to `runs/model_calls.csv`; `results.csv` columns are unchanged. Run check_milestone_1 before and after any change that touches reading.
 - **Baseline 2026-12-17, all 28 documents and Set A (scratch copy, no model calls):** 28 documents read; 6 multi-page PDFs; 13 questions load (10 answerable, 1 partial, 2 unanswerable); no cited page out of range; check_milestone_1 fails as expected (placeholders; no keys).
 - Set A kinds: exact A01 A02 A07 A09; reworded A03 A06; table A04 A10; table across a page break A05; conflict A08; partial P01; unanswerable U01 U02. Groups hold 1 to 4 questions: a one-question gap is a tie.
 
@@ -75,15 +75,15 @@ The class's required pair is **row 2 (before) and row 3 (after the one improveme
 - One file at a time. Each ends with a **walkthrough** (plain words, "Code path" row: what calls what, which file to open) and you **explain it back**. Every engineer report carries the learning layer. After each explain-back the concept goes in `docs/LEARNING.md` (plain words, example, trade-off, how it fails, interview question, your own answer). Your "not clear" questions go in `docs/REVIEW_QUESTIONS.md`.
 - Order of files (confirmed by the owner 2026-12-17): `assistant.py` and `helpers/shapes.py` (the loop, read only) then `parse.py`, `chunk.py`, `build_index.py`, `embed.py` and `store.py`, `retrieve.py`, `score_search.py`, `generate.py`, `score_answers.py`, `tools/`. Each is opened, run, explained, then changed.
 - Spec, engineer rules, working log and handoff in the repo from day one; fake model for failure tests; record "before" first; after each experiment rank remaining failures and fix the largest; you hand-score before any AI score.
-- PM and engineer chats run Sonnet at low effort; medium for steps 5 to 7 (search rows), step 12 (judge) and spec edits..
+- PM and engineer chats run Sonnet at low effort; medium for steps 5 to 7 (search rows), step 12 (judge) and spec edits.
 
 ## 9. Build order (the engineer builds one step, then stops and reports)
 Local `pre-*` tag before each step. The owner approves every commit and push.
 | # | Step | Accept when | Explain this back |
 |---|---|---|---|
-| 0 | Repo from the template (its dev container, as in Project 1; no separate Python environment); CLAUDE.md; docs/SPEC.md; working log, LEARNING, REVIEW_QUESTIONS, HANDOFF; model key and Pinecone key in .env through setup_check.py; `practice-` baseline on the sample set | setup_check passes; `.env` ignored; practice row logged | Why are keys in .env and not in code? |
-| 1 | `tools/leak_check.py` (see docs/leak_check_requirements.md); test on a planted bad file | Passes on the repo; fails on the planted file | Why test the check itself? |
-| G | **Owner copies docs/ and set_a.csv (two commands); engineer runs the loader and check_milestone_1 on the copy; owner reads the 13 questions against the documents and confirms each key (owner's cheat sheet)** | 28 documents and 13 questions load; one-line report | What does a failing check_milestone_1 tell us now? |
+| 0 | Repo from the template (in a Python venv, as in Project 1; the template's dev container stays in the repo unused); CLAUDE.md; docs/SPEC.md; working log, LEARNING, REVIEW_QUESTIONS, HANDOFF; model key and Pinecone key in .env through setup_check.py; `practice-` baseline on the sample set | setup_check passes; `.env` ignored; practice row logged | Why are keys in .env and not in code? |
+| 1 | `tools/leak_check.py` (see docs/leak_check_requirements.md); test on a planted bad file | Passes on the repo; fails on the planted file. Rule 4 (28 documents, 13 rows) prints a visible `NOT ENFORCED YET` line until `tools/expected_documents.txt` and the question file exist | Why test the check itself? |
+| G | **Owner copies docs/ and set_a.csv (two commands); engineer runs the loader and check_milestone_1 on the copy; owner reads the 13 questions against the documents and confirms each key (owner's cheat sheet)** | 28 documents and 13 questions load; one-line report; leak check runs with no `NOT ENFORCED YET` line | What does a failing check_milestone_1 tell us now? |
 | 2 | M1a `clean_pages` | check_milestone_1 clean line passes | Why does a repeated footer hurt search? |
 | 3 | M1b `chunk_pages` | chunk lines pass; no table split, including A05's | Why is chunk size a trade-off? One sentence. |
 | 4 | M1c `read_page_with_model` for one table page | Markdown table rows; cost noted | When is reading a page as a picture worth the cost? |
