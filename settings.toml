@@ -27,7 +27,7 @@ pages_to_read_with_model = ["pricing_test_report.pdf#2", "pricing_test_report.pd
 top_k = 4
 
 # Which search to use: "shared_words", "meaning" or "improved".
-search_mode = "shared_words"
+search_mode = "meaning"
 
 # ---------- The app ----------
 app_title = "Document Assistant"

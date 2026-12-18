@@ -72,6 +72,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** Keyword search **matches exact strings**: names, codes like V-113, numbers and rare terms, which embeddings can blur. It is **traceable**: you can list which words matched and why a chunk ranked, it is **free and deterministic**, and it needs **no model**. What it cannot do is **match meaning** when the words differ. That is why we compare it with meaning search next, and why hybrid search merges the two.
 - **How it would be said in a team:** "BM25 is the explainable baseline; embeddings cover paraphrase."
 
+### Embedding and search by meaning (step 6, 2026-12-18)
+- **In plain words:** An **embedding** is a list of numbers (here 4096) that stands for a text's meaning. The same model turns every chunk and every question into one. Search by meaning returns the chunks whose vectors point closest to the question's (**cosine similarity**).
+- **Example from this project:** A03 ("how much lower was the share who gave up") found `experiment_results.pdf#1`, which says "drop-off 38% to 31%"; keyword search missed it. Row 2 recall 0.64 against 0.55 for keyword: a one-question gap, a tie.
+- **Trade-off:** **Finds reworded questions** against **can pull topic neighbours and blur exact names and numbers**, and costs a model call per question.
+- **How it can fail:** Question and chunks embedded by **different models** (the distances mean nothing); the answer row buried under same-topic chunks (A07); **run-to-run wobble** (7, 7, 6 of 11). Check by reading the retrieved column and the advisory phrase-in-chunk count.
+- **Interview question:** What is an embedding, why must the question use the same model as the chunks, and when would you still use keyword search?
+- **My answer (my own words):** "embedding is the process which raw source files are converted into a vector that can be queried based on the question to find the closest match using cosine similarity. by putting source files into an embedding we can extract meaning, as those chunks are retrieved and ingested along with the question to increase answer accuracry and relevance." On the same model: "you need the same model to essentially to have the same logic as the placement of the question and chunks may not be related. each model will map the vector differently and cause drift the user did not intend." On A03: "meaning search was able to infer that a drop and lower were similar and so retrieved the right chunk that had the information." On keyword: "keyword with high precision, and likely more true with numbers and something you need exact."
+- **A sharper version:** An embedding is the **vector itself**: a point in one model's space where similar meanings sit close. **Chunks and question are both embedded with the same model**, because each model has its own space; mixed models give meaningless distances. Retrieval then ranks by cosine similarity; passing the chunks to the answer model is a **separate step** (generation). Use keyword search for **exact strings** (names, codes, numbers); precision is a score, not the reason.
+- **How it would be said in a team:** "Meaning search ties keyword on recall here; we'd run both and merge."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**

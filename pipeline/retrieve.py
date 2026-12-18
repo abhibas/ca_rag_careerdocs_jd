@@ -12,7 +12,7 @@ search by meaning, measure it, then add one improvement and measure again.
 
 from helpers import config
 from helpers.shapes import Chunk
-from pipeline import store
+from pipeline import embed, store
 
 
 def search(question: str, k: int) -> list[Chunk]:
@@ -52,10 +52,9 @@ def search_by_meaning(question: str, k: int) -> list[Chunk]:
     nearest chunks. Look in pipeline/embed.py and pipeline/store.py for the
     two functions you need.
 
-    Starter version: not built yet.
     """
-    raise NotImplementedError('search_by_meaning is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" in settings.toml.')
+    question_vector = embed.embed([question])[0]
+    return store.search_by_meaning(question_vector, k)
 
 
 def search_improved(question: str, k: int) -> list[Chunk]:

@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 5 committed with its learning docs (0e8c12e). First-push preparation done: `leak_check.py --history` built and tested; both leak checks clean. The push itself needs the owner's yes (see docs/working_log.md).
+Step 6 built, recorded and explained back (Row 2 recall 0.64; Rows 1 and 1b 0.55; a tie). Tool renamed to tools/phrase_in_chunk.py (D38). Commit waits for the owner's yes. M1 (d549110) pushed by the owner.
 
 ## Next step
-Step 6 in a FRESH chat, start block `engineer_step06_go.md`; work order `docs/work_orders/step_06.md`. Do not start it in this chat.
+Step 7 in a FRESH chat, start block `engineer_step07_go.md`; work order `docs/work_orders/step_07.md`. Do not start it in the step 6 chat.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.
