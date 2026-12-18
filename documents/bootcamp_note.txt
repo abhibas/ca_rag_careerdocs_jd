@@ -1,0 +1,1 @@
+In 2017 I finished the 12-week Thornwick Data Bootcamp (SQL, Python, dashboards) while still working at Tallowby Coffee. I used the POS export to model shift demand, which is how I got the overtime down 18% over two years.

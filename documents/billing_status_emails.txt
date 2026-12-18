@@ -1,0 +1,11 @@
+From: Wren Adalmar  To: Growth leads  Subject: Billing rewrite, week 2 status
+Failed payments are at 4.1%. Target is under 2%. Plan is on track for the original date.
+
+From: Tobin Quade (Eng)  To: Wren Adalmar  Subject: RE: Billing rewrite, week 6
+The retry logic needs a second pass. I think we lose 3 weeks.
+
+From: Wren Adalmar  To: Growth leads  Subject: Billing rewrite, week 8
+We are 3 weeks late. I cut the Slack integration (3 customers were promised it) so engineering can finish. I called each customer today.
+
+From: Wren Adalmar  To: Growth leads  Subject: Billing rewrite, shipped
+Shipped. Failed payments are now 2.6%, short of the under-2% target. Next step: card-updater service.

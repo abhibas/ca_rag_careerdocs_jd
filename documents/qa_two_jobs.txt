@@ -1,0 +1,2 @@
+Q: How has your approach to research changed over your career?
+A: At Marrowmere I interviewed 60 customers by hand and ranked the roadmap on gut feel. At Pellwick I moved to experiments: 12 pricing tests, and I stopped trusting any test under 1,000 users.

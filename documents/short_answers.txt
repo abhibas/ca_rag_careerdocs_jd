@@ -1,0 +1,8 @@
+Q: Describe a time you improved a product metric. (max 500 characters)
+A: Our trial-to-paid rate was 12% at Pellwick. I rewrote the day-3 email sequence and added an in-app checklist, and it reached 17% in eight weeks across 9,200 trials.
+
+Q: What is the hardest prioritization call you made?
+A: In 2023 I cut the Slack integration (promised to 3 customers) to finish the billing rewrite. Failed payments fell from 4.1% to 2.6%. I called all 3 customers myself.
+
+Q: Tell us about a tool you built for yourself.
+A: A Google Sheets model, which I named Lantern, that forecasts support load from release dates. It predicted ticket volume within 10% for 5 releases.

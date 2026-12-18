@@ -1,0 +1,6 @@
+[00:00] okay so um recording this on my walk. uh, two things I want to remember for the portfolio.
+[00:14] first one, the Marrowmere thing. so, you know, the reporting tool, the self-serve one. we launched it and, like, I think it was about 140 customers by month nine. yeah, 140. and the export flow, um, that was the part I rewrote, tickets about exports dropped, I want to say 27 percent.
+[00:52] oh and, sorry, the dog. anyway.
+[01:03] second thing, Pellwick. the pricing tests. twelve of them. we had four engineers. the code name for the winning plan was Heron. um, it brought in four hundred ten thousand a year, roughly.
+[01:30] what else. uh. I should say something about leadership but honestly I don't remember the details, so skip that.
+[01:41] okay that's it. stop recording.

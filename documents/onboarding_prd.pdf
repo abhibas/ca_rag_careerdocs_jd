@@ -1,0 +1,157 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3943 >>
+stream
+BT /F1 10.5 Tf 54.0 724.0 Td (Owner: Wren Adalmar. Launch: March 2022. Squad: 4 engineers, 1 designer \(Ilse Kovac\).) Tj ET
+BT /F2 14 Tf 54.0 700.0 Td (Problem) Tj ET
+BT /F2 14 Tf 54.0 674.0 Td (Background) Tj ET
+BT /F1 10.5 Tf 54.0 654.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 640.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 622.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 608.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 590.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 572.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 558.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 540.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 526.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 508.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 490.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 476.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 458.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 444.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 426.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 408.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 394.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 376.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 362.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 344.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 326.0 Td (38% of new users drop off before finishing setup. We lose them before they see the value of the) Tj ET
+BT /F1 10.5 Tf 54.0 312.0 Td (product.) Tj ET
+BT /F2 14 Tf 54.0 288.0 Td (Goals and metrics) Tj ET
+BT /F2 9.5 Tf 57.0 270.0 Td (Metric) Tj ET
+BT /F2 9.5 Tf 183.0 270.0 Td (Baseline) Tj ET
+BT /F2 9.5 Tf 309.0 270.0 Td (Goal) Tj ET
+BT /F2 9.5 Tf 435.0 270.0 Td (Result) Tj ET
+54 266.0 m 558 266.0 l S
+BT /F1 9.5 Tf 57.0 252.0 Td (Setup drop-off) Tj ET
+BT /F1 9.5 Tf 183.0 252.0 Td (38%) Tj ET
+BT /F1 9.5 Tf 309.0 252.0 Td (under 33%) Tj ET
+BT /F1 9.5 Tf 435.0 252.0 Td (31%) Tj ET
+54 248.0 m 558 248.0 l S
+BT /F1 9.5 Tf 57.0 234.0 Td (Users in the test) Tj ET
+BT /F1 9.5 Tf 183.0 234.0 Td (-) Tj ET
+BT /F1 9.5 Tf 309.0 234.0 Td (5,000) Tj ET
+BT /F1 9.5 Tf 435.0 234.0 Td (5,000) Tj ET
+54 230.0 m 558 230.0 l S
+BT /F1 9.5 Tf 57.0 216.0 Td (Time to first workout) Tj ET
+BT /F1 9.5 Tf 183.0 216.0 Td (9 min) Tj ET
+BT /F1 9.5 Tf 309.0 216.0 Td (under 6 min) Tj ET
+BT /F1 9.5 Tf 435.0 216.0 Td (5 min) Tj ET
+54 212.0 m 558 212.0 l S
+BT /F2 14 Tf 54.0 180.0 Td (Non-goals) Tj ET
+BT /F1 10.5 Tf 54.0 160.0 Td (No pricing changes in this release. No new integrations.) Tj ET
+BT /F2 14 Tf 54.0 136.0 Td (Risks) Tj ET
+BT /F1 10.5 Tf 54.0 116.0 Td (The 4 engineers are shared with the billing team; a slip there delays this launch.) Tj ET
+BT /F2 14 Tf 54.0 92.0 Td (Rollout plan) Tj ET
+BT /F1 10.5 Tf 54.0 72.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 58.0 Td (meeting were kept in the team's shared folder.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << >> >> >>
+endobj
+7 0 obj
+<< /Length 4264 >>
+stream
+BT /F1 10.5 Tf 54.0 724.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 710.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 692.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 674.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 660.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 642.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 628.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 610.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 592.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 578.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 560.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 546.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 528.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 510.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 496.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 478.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 464.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 446.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 428.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 414.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 396.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 382.0 Td (screens.) Tj ET
+BT /F2 14 Tf 54.0 358.0 Td (Open questions) Tj ET
+BT /F1 10.5 Tf 68.0 338.0 Td (- Should the first workout be suggested or chosen? \(Decided: suggested.\)) Tj ET
+BT /F1 10.5 Tf 68.0 324.0 Td (- Do we show progress as steps or as a percentage? \(Decided: steps.\)) Tj ET
+BT /F1 10.5 Tf 54.0 306.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 292.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 274.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 260.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 242.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 224.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 210.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 192.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 178.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 160.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 142.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 128.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 110.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 96.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 78.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 60.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << >> >> >>
+endobj
+9 0 obj
+<< /Length 785 >>
+stream
+BT /F1 10.5 Tf 54.0 724.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 706.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 692.0 Td (screens.) Tj ET
+BT /F1 10.5 Tf 54.0 674.0 Td (The rollout was staged: first an internal group, then a small share of new users, then everyone.) Tj ET
+BT /F1 10.5 Tf 54.0 656.0 Td (The squad met every Tuesday to review the funnel and decide what to change next. Notes from each) Tj ET
+BT /F1 10.5 Tf 54.0 642.0 Td (meeting were kept in the team's shared folder.) Tj ET
+BT /F1 10.5 Tf 54.0 624.0 Td (Support was briefed before launch so that agents could answer questions about the new setup) Tj ET
+BT /F1 10.5 Tf 54.0 610.0 Td (screens.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << >> >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000004322 00000 n 
+0000004473 00000 n 
+0000008789 00000 n 
+0000008940 00000 n 
+0000009776 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+9928
+%%EOF

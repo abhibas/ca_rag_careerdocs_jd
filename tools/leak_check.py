@@ -35,7 +35,7 @@ PLACEHOLDER = re.compile(r"(?i)your|example|placeholder|xxxx|\.\.\.|changeme|fak
 BAD_NAME_WORDS = {"key", "keys", "answer", "answers", "mapping", "manifest", "posting", "gold", "brief",
                   "followup", "word"}
 # Names the project itself uses (CLAUDE.md), so they are allowed.
-ALLOWED_NAMES = {"pipeline/score_answers.py", "docs/key_fixes.md"}
+ALLOWED_NAMES = {"pipeline/score_answers.py", "docs/key_fixes.md", "documents/short_answers.txt"}
 WORD_FILES = {".doc", ".docx"}
 
 # Rule 4: the question file's fixed columns.
@@ -139,7 +139,9 @@ def rule_4(root: Path, files: list[str]) -> list[tuple]:
         folder = tomllib.loads((root / "settings.toml").read_text())["documents_folder"]
     except Exception:
         pass
-    found = {Path(name).name for name in files if Path(name).parent.as_posix() == folder}
+    # .gitkeep is the template's empty-folder placeholder, not a document.
+    found = {Path(name).name for name in files
+             if Path(name).parent.as_posix() == folder and Path(name).name != ".gitkeep"}
     if found != expected:
         problems.append((4, folder + "/", 0, f"documents differ from expected_documents.txt "
                                               f"({len(found - expected)} extra, {len(expected - found)} missing)"))

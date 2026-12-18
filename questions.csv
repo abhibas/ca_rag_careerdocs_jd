@@ -1,1 +1,14 @@
-"id","question","expected_answer","expected_phrase","sources","notes"
+id,question,expected_answer,expected_phrase,sources,notes
+A01,What was the code name of the pricing plan that was adopted?,Heron,Heron,pricing_test_report.pdf#1,verdict=supported; kind=exact; also=pricing_test_report.pdf#3
+A02,"What is the launch checklist called, and how many teams use it?","Kestrel-9, used by 6 teams.",Kestrel-9,one_on_one_notes.md#1,verdict=supported; kind=exact
+A03,How much lower was the share of new users who gave up during setup after the redesign?,7 points: 38% fell to 31%.,7 points,experiment_results.pdf#1,verdict=supported; kind=reworded
+A04,"How many users were in each arm of the onboarding test, and what share finished setup in the redesign arm?","2,500 per arm; 69% finished setup in the redesign.",69%,experiment_results.pdf#1,verdict=supported; kind=table
+A05,"In the pricing tests, what lift did the Student tier get, and what lift did the Coach add-on get?",Student tier +0.2%; Coach add-on +0.9% (both rejected).,+0.2%,pricing_test_report.pdf#2,verdict=supported; kind=table_across_break; also=pricing_test_report.pdf#3
+A06,"How much extra revenue a year did the winning plan bring in, and who estimated it?","$410,000 a year, as estimated by finance.","$410,000",pricing_test_report.pdf#1,verdict=supported; kind=reworded; also=pricing_test_report.pdf#3
+A07,How many pricing tests were run in all?,12,12 tests,annual_review_2023.pdf#1,verdict=supported; kind=exact
+A08,"What happened to drop-off in the onboarding redesign, and for how many new users?","Drop-off fell from 38% to 31% for 5,000 new users. A separate note says 40% to 25% for 8,000 users; that note is wrong.",38% to 31%,experiment_results.pdf#1,verdict=supported; kind=conflict; also=conflicting_numbers.txt#1; right_source=experiment_results.pdf
+A09,"Who was the designer on the onboarding redesign, and how many engineers worked on it?",Ilse Kovac; 4 engineers.,Ilse Kovac,onboarding_prd.pdf#1,verdict=supported; kind=exact
+A10,"What was the annual budget the treasurer built, and how did vendor costs change?","$320,000; vendor costs fell 12% ($69,300 to $61,000).","$320,000",treasurer_report.pdf#1,verdict=supported; kind=table
+U01,What was Wren Adalmar's salary at Pellwick?,The documents do not say.,,,verdict=missing; kind=unanswerable
+U02,"Which university did Halvard Pryce, the VP of Product, attend?",The documents do not say.,,,verdict=missing; kind=unanswerable
+P01,How many engineers worked on the billing rewrite?,Not stated. The only hint is that the 4 engineers on the onboarding redesign were shared with the billing team.,shared with the billing team,onboarding_prd.pdf#1,verdict=partial; kind=partial
