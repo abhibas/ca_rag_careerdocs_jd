@@ -28,3 +28,7 @@ Rewriting history (if the history scan fails, stop and report: the owner and PM 
 
 ## Stop point
 After the push report. Do not start step 5 unless the owner has asked.
+
+
+## Update 2026-12-18 (PM, D31 clarified): push through the M1 commit only
+Do not push HEAD. M1 ends at commit **d549110** ("Step 4 learning entry and review questions"). Push exactly that: `git push origin d549110:main` (no force, no tags). Steps 5 and later stay local until their own milestone. Run `python tools/leak_check.py` and `python tools/leak_check.py --history` first (history scan already built and tested); commit the leak-check change locally first with the owner's yes. Show the owner the commits and files that d549110 contains (`git log --oneline origin/main..d549110`, `git diff --stat 41b748a d549110`) and ask "Push, yes or no?".

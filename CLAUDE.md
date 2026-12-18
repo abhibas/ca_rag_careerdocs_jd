@@ -1,5 +1,5 @@
 # CLAUDE.md: document assistant (engineer rules)
-Version 0.5. Built for the spec in `docs/SPEC.md` (v0.7). The repo is public: nothing private goes in this file or anywhere in the repo.
+Version 0.6. Built for the spec in `docs/SPEC.md` (v0.7). The repo is public: nothing private goes in this file or anywhere in the repo.
 
 ## Goals
 - Meet every class Project 2 requirement (docs/SPEC.md section 2).
@@ -60,6 +60,15 @@ Add a dated entry at the top of `docs/working_log.md`: step, what changed, what 
 6. One to three terms with plain definitions, and one sentence of how it would be said in a team.
 7. What you did not verify.
 End with the explain-back question.
+
+**Files the dashboard reads (keep these shapes exactly, so the PM does no rework):**
+- Save the same report you give the owner, word for word, to `docs/reports/step_<id>.md` (id is `0`, `G`, `1`, `E1`, ...). First line: `Engineer report, Project 2, step <id> (<title>) done.` Then Result, then `Findings for the PM:` as a numbered list. Commit it with the step.
+- `docs/LEARNING.md`: one entry per concept, heading exactly `### <Concept> (step <id>, <YYYY-MM-DD>)`, then the bullet labels in the template, in the same order. Add it only after the explain-back.
+- `docs/REVIEW_QUESTIONS.md`: 7 columns, `|` inside a cell written `\|`, Asked in = `engineer chat`.
+- `docs/HANDOFF.md`: keep the headings Current state, Spec version, Last step done, Next step, Open items, How to resume.
+- Fresh chats (D35): when the chat is long, or a milestone ends, stop at a clean point after a report, update HANDOFF.md, and tell the owner to start a fresh chat. A new chat reads CLAUDE.md, HANDOFF.md, the top two working-log entries and the work order, and starts from those.
+- Spend gate: before any embedding, many model calls or hosted write, state the call count, cost cap and writes, and wait for the owner's yes. Stay within the work order's caps.
+- Pushes: only at a milestone, only through the commit the PM names (`git push origin <sha>:main`), after the owner's yes and clean `leak_check.py` and `leak_check.py --history`. Never push later work, tags or force.
 
 ## Results discipline
 - Every `python run_eval.py --label "..."` adds a row. Use clear labels. Rows from the starter's sample documents are labelled `practice-` and never reported.
