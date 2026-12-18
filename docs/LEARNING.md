@@ -42,6 +42,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** A repeated footer is **identical text with no answer in it**, so it matches many questions equally and **does not help rank** any chunk. A repeated body paragraph is **real content** a question may cite, so cleaning keeps it. The cleaner removed nothing because the **three patterns it knows are absent** from these documents, and we proved nothing was lost by checking that **all 11 expected phrases** are still on their cited pages. Chunk size (your last point) is the **step 3** trade-off.
 - **How it would be said in a team:** "Boilerplate stripping at ingestion, with a recall check on the golden phrases."
 
+### Chunk size is a trade-off (step 3, 2026-12-18)
+- **In plain words:** A chunk is the piece of a document that search finds and the model reads. **Chunk size** is how much text goes in one piece.
+- **Example from this project:** The aim is 500 characters; real chunks came out 71 to 623 characters (median 427), cut only at sentence ends, bullets and table edges. One table of 12 rows stayed in a single chunk of 623 characters.
+- **Trade-off:** **Small chunks** are precise but can separate a number from its label or a fact from its context. **Large chunks** keep context but **blur the topic** (the chunk matches many questions weakly), add **noise** and use more of the model's input and cost.
+- **How it can fail:** A cut inside a sentence or table loses the fact. Chunks that are too large bury the answer; too small leave it without its meaning. Check by running the question set after each size change and comparing rows.
+- **Interview question:** How did you choose your chunk size, and how would you test it?
+- **My answer (my own words):** "Chunk size trades precision against context. A large chunk captures too much detail, i.e. noise. A small chunk can leave out critical detail."
+- **A sharper version:** Say why: a **large chunk's meaning is an average of many topics**, so it matches a question less sharply, and it fills the model's input with text it does not need. A **small chunk can split a fact from its label**, so the model cannot tell what a number belongs to. Pick a size from **measured rows on your own questions**, not from a rule of thumb.
+- **How it would be said in a team:** "We chunk on sentence boundaries and tune size against the eval set."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**

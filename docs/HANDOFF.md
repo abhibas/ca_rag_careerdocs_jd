@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 3 (chunking) built and checked: 3 of 5 on check_milestone_1; 78 chunks; 11 of 11 expected phrases covered. Awaiting commit approval and the owner's explain-back. Nothing pushed.
+Step 3 (chunking) committed and the explain-back answered. Learning and review-question entries written, awaiting commit approval. Nothing pushed.
 
 ## Next step
-Owner answers the step 3 explain-back (why is chunk size a trade-off?), then commit. Then the PM's step 4 work order. Do not start step 4.
+Wait for the PM: step 4 (read one table page through a model) work order. Do not start step 4 without it.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.
