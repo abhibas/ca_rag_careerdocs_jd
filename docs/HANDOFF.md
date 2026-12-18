@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 5 (scoring and Row 1) committed (59ccac1) and the explain-back answered. Worked examples and a shared-words comparison added in docs/search_rows.md with tools/search_walkthrough.py; awaiting commit approval. Nothing pushed. build_index.py not run.
+Step 5 committed with its learning docs (0e8c12e). First-push preparation done: `leak_check.py --history` built and tested; both leak checks clean. The push itself needs the owner's yes (see docs/working_log.md).
 
 ## Next step
-Wait for the PM: step 6 (meaning search, Row 2) work order. Do not start step 6 without it.
+Step 6 in a FRESH chat, start block `engineer_step06_go.md`; work order `docs/work_orders/step_06.md`. Do not start it in this chat.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.
