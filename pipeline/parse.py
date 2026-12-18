@@ -16,6 +16,7 @@ then `python run_eval.py --label "what you changed"`.
 """
 
 import base64
+import hashlib
 import io
 import math
 import re
@@ -57,7 +58,13 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
     How it works: draw the page as a picture (pypdfium2, saved as PNG with
     pillow), send the picture and an instruction to the chat model in one
     message, and return the text of the reply.
+
+    The reply is saved in page_cache/ the first time and reused after that
+    (see _cache_file), so every run, and every search row, uses identical text.
     """
+    cache_file = _cache_file(pdf_path, page_number)
+    if cache_file.exists():
+        return cache_file.read_text(encoding="utf-8")
     pdf = pdfium.PdfDocument(str(pdf_path))
     picture = pdf[page_number - 1].render(scale=2).to_pil()  # scale 2 is about 144 dots per inch
     buffer = io.BytesIO()
@@ -67,7 +74,39 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
         {"type": "text", "text": READ_PAGE_INSTRUCTION},
         {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}},
     ]}]
-    return models.chat(messages, max_tokens=3000).strip()
+    text = _strip_empty_header(models.chat(messages, max_tokens=3000).strip())
+    cache_file.parent.mkdir(exist_ok=True)
+    cache_file.write_text(text, encoding="utf-8")
+    return text
+
+
+READ_PAGE_VERSION = "v1"  # change this when READ_PAGE_INSTRUCTION changes, so old saved pages are not reused
+CACHE_FOLDER = Path(__file__).resolve().parent.parent / "page_cache"
+
+
+def _cache_file(pdf_path: Path, page_number: int) -> Path:
+    """Where the model's text for one page is kept: file name, page, PDF fingerprint and instruction version."""
+    fingerprint = hashlib.sha256(Path(pdf_path).read_bytes()).hexdigest()[:8]
+    return CACHE_FOLDER / f"{Path(pdf_path).stem}-p{page_number}-{fingerprint}-{READ_PAGE_VERSION}.md"
+
+
+def _strip_empty_header(text: str) -> str:
+    """Remove a table header row whose cells are all empty, and the separator line under it.
+
+    The model sometimes writes one at the top of a page where a table continues from the page before.
+    """
+    lines = text.splitlines()
+    kept, i = [], 0
+    while i < len(lines):
+        cells = [cell.strip() for cell in lines[i].strip().strip("|").split("|")]
+        if lines[i].strip().startswith("|") and not any(cells):
+            i += 1
+            if i < len(lines) and re.fullmatch(r"[|\s:\-]+", lines[i]):
+                i += 1  # the separator line under the empty header
+            continue
+        kept.append(lines[i])
+        i += 1
+    return "\n".join(kept)
 
 
 READ_PAGE_INSTRUCTION = (

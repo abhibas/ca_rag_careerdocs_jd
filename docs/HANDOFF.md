@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 4 (read a table page with a model) committed and the explain-back answered. Learning and review-question entries written, awaiting commit approval. Nothing pushed.
+Step 5 (scoring and Row 1) built and checked: Row 1 in docs/search_rows.md (recall 0.55, precision 0.16 over 11 scored questions); retrieval_scores built; table pages frozen in page_cache/. Awaiting commit approval and the owner's explain-back. Nothing pushed. build_index.py not run.
 
 ## Next step
-Wait for the PM: step 5 (keyword BM25 baseline row) work order. Do not start step 5 without it.
+Owner answers the step 5 explain-back (what can keyword search do that meaning cannot?), then commit. Then the PM's step 6 work order. Do not start step 6.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

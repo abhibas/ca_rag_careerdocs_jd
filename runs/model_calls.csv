@@ -4,3 +4,7 @@ when,kind,asked_for,answered_by,provider,input_tokens,output_tokens
 2026-12-18T11:25:44,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,650
 2026-12-18T11:25:50,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,551
 2026-12-18T11:26:46,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Chutes,400,775
+2026-12-18T12:16:27,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,770
+2026-12-18T12:17:03,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,643
+2026-12-18T12:17:12,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,532
+2026-12-18T12:18:11,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,771
