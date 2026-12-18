@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 3 (chunking) committed and the explain-back answered. Learning and review-question entries written, awaiting commit approval. Nothing pushed.
+Step 4 (read a table page with a model) built and checked: check_milestone_1 passes 5 of 5; 5 chat calls, about 0.0004 USD. Awaiting commit approval and the owner's explain-back. Nothing pushed. build_index.py not run.
 
 ## Next step
-Wait for the PM: step 4 (read one table page through a model) work order. Do not start step 4 without it.
+Owner answers the step 4 explain-back (when is reading a page as a picture worth the cost?), then commit. Then the PM's step 5 work order. Do not start step 5.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

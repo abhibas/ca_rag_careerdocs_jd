@@ -15,11 +15,16 @@ project keeps working. After each change, run `python build_index.py` and
 then `python run_eval.py --label "what you changed"`.
 """
 
+import base64
+import io
 import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import pypdfium2 as pdfium
+
+from helpers import models
 from helpers.shapes import Page
 
 
@@ -49,12 +54,31 @@ def read_page_with_model(pdf_path: Path, page_number: int) -> str:
     The chat model has to accept pictures; not every model does. If yours
     doesn't, choose one that does: python setup_check.py --switch
 
-    Starter version: not built yet.
+    How it works: draw the page as a picture (pypdfium2, saved as PNG with
+    pillow), send the picture and an instruction to the chat model in one
+    message, and return the text of the reply.
     """
-    raise NotImplementedError(
-        "read_page_with_model is not built yet. That is part of Milestone 1. "
-        "Until then, leave pages_to_read_with_model empty in settings.toml."
-    )
+    pdf = pdfium.PdfDocument(str(pdf_path))
+    picture = pdf[page_number - 1].render(scale=2).to_pil()  # scale 2 is about 144 dots per inch
+    buffer = io.BytesIO()
+    picture.save(buffer, format="PNG")
+    encoded = base64.b64encode(buffer.getvalue()).decode()
+    messages = [{"role": "user", "content": [
+        {"type": "text", "text": READ_PAGE_INSTRUCTION},
+        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}},
+    ]}]
+    return models.chat(messages, max_tokens=3000).strip()
+
+
+READ_PAGE_INSTRUCTION = (
+    "Write out all the text on this page exactly as it appears, as Markdown. "
+    "Write every table as a Markdown table: one row per line, with | between the cells, "
+    "and a header separator line. Keep each table row on a single line, even if it wraps on the page. "
+    "Every table row must start with | and end with |. This includes rows of a table that "
+    "continues from the previous page and has no header on this page: write those rows the same way, "
+    "and do not invent a header. "
+    "Do not add comments, and do not leave anything out or change any number."
+)
 
 
 def clean_pages(pages: list[Page]) -> list[Page]:

@@ -1,0 +1,6 @@
+when,kind,asked_for,answered_by,provider,input_tokens,output_tokens
+2026-12-18T11:25:20,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,NextBit,355,682
+2026-12-18T11:25:26,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,369,526
+2026-12-18T11:25:44,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,650
+2026-12-18T11:25:50,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Darkbloom,414,551
+2026-12-18T11:26:46,chat,google/gemma-4-26b-a4b-it:floor,google/gemma-4-26b-a4b-it,Chutes,400,775
