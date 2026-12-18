@@ -163,3 +163,57 @@ Row 2 is the first run; three runs of the same questions gave 7, 7 and 6 of 11 r
 - **A03 (reworded), meaning found it, keyword missed.** "How much lower was the share of new users who gave up during setup after the redesign?" Expected `experiment_results.pdf#1` (table: control 38% drop-off, redesign 31%; phrase "7 points"). Keyword search missed: the question says "gave up" and "lower share", the page says "drop-off". Meaning search ranked `experiment_results.pdf#1` first (recall 1.00): the words differ, the meaning is close.
 - **A02 (exact), meaning scored 0, but the answer was retrieved.** "What is the launch checklist called, and how many teams use it?" Expected `one_on_one_notes.md#1` (a passing mention). Meaning search returned `kestrel9_checklist.md#1` first, the checklist's own document ("Kestrel-9 launch checklist ... Adopted by 6 product teams"). Page recall 0.00, but the phrase "Kestrel-9" is in a top-4 chunk (advisory count: yes). Keyword search matched the notes file and got the page credit. Page credit was wrong here, not the search. Five documents contain the phrase.
 - **A07 (exact), a real miss for all three rows.** "How many pricing tests were run in all?" Expected `annual_review_2023.pdf#1` (the "12 tests" table row). Meaning search returned four `pricing_test_report.pdf` chunks (same topic); the phrase is in none of them. Topic neighbours can crowd out a short table row that holds the number.
+
+## Row 3: hybrid search (meaning + Pinecone keyword, merged by rank), 2026-12-18
+Same 78 chunks, 13 questions, top 4. 10 candidates from each list, reciprocal rank fusion (score 1 / (60 + rank), added per chunk id), no de-duplication of identical text (D40). Run `row3-hybrid` in `results.csv`: recall 0.73, precision 0.18, phrase_match 0.73.
+
+| id | kind | expected | found (top 4) | recall | precision |
+|---|---|---|---|---|---|
+| A01 | exact | pricing_test_report.pdf#1 | voice_memo.txt#1, pricing_test_report.pdf#3, #1, #3 | 1.00 | 0.25 |
+| A02 | exact | one_on_one_notes.md#1 | kestrel9_checklist.md#1, one_on_one_notes.md#1, onboarding_prd.pdf#1, short_answers.txt#1 | 1.00 | 0.25 |
+| A03 | reworded | experiment_results.pdf#1 | onboarding_story.md#1, experiment_results.pdf#1, onboarding_prd.pdf#1, experiment_results.pdf#2 | 1.00 | 0.25 |
+| A04 | table | experiment_results.pdf#1 | experiment_results.pdf#1, pricing_test_report.pdf#2, onboarding_prd.pdf#1, two_jobs_similar_projects.md#1 | 1.00 | 0.25 |
+| A05 | table_across_break | pricing_test_report.pdf#2 | pricing_test_report.pdf#3, #2-3, #1, #1 | 1.00 | 0.25 |
+| A06 | reworded | pricing_test_report.pdf#1 | voice_memo.txt#1, pricing_test_report.pdf#3, #1, reporting_tool_impact_summary.pdf#1 | 1.00 | 0.25 |
+| A07 | exact | annual_review_2023.pdf#1 | pricing_test_report.pdf#3, #1, #1, qa_two_jobs.txt#1 | 0.00 | 0.00 |
+| A08 | conflict | experiment_results.pdf#1 | conflicting_numbers.txt#1, experiment_results.pdf#1, profile_about.txt#1, two_jobs_similar_projects.md#1 | 1.00 | 0.25 |
+| A09 | exact | onboarding_prd.pdf#1 | two_jobs_similar_projects.md#1, profile_about.txt#1, peer_feedback_2023.md#1, self_review_2023.md#1 | 0.00 | 0.00 |
+| A10 | table | treasurer_report.pdf#1 | treasurer_report.pdf#1, volunteer_and_education_notes.md#1, pricing_test_report.pdf#3, voice_memo.txt#1 | 1.00 | 0.25 |
+| U01, U02 | unanswerable | none | (not scored) | n/a | n/a |
+| P01 | partial | onboarding_prd.pdf#1 | billing_status_emails.txt#1, billing_rewrite_story.md#1, peer_feedback_2023.md#1, billing_status_emails.txt#1 | 0.00 | 0.00 |
+
+| kind | questions | average recall | average precision |
+|---|---|---|---|
+| exact | 4 | 0.50 | 0.13 |
+| reworded | 2 | 1.00 | 0.25 |
+| table | 2 | 1.00 | 0.25 |
+| table_across_break | 1 | 1.00 | 0.25 |
+| conflict | 1 | 1.00 | 0.25 |
+| partial | 1 | 0.00 | 0.00 |
+| all scored questions | 11 | 0.73 | 0.18 |
+
+Duplicate slots (same chunk twice in a top 4): 0 (a chunk found by both lists takes one slot). Page repeats of the same page (for example pricing_test_report.pdf#3 twice) are different chunks and stay.
+
+### Four-row comparison (2026-12-18)
+Page = right page found (1 or 0); answer = expected phrase in a top-4 chunk (advisory, D33). Rows 1, 1b, 2 as in the table above; Row 3 from `tools/phrase_in_chunk.py --row3`.
+
+| id | kind | R1 page | R1 answer | R1b page | R1b answer | R2 page | R2 answer | R3 page | R3 answer |
+|---|---|---|---|---|---|---|---|---|---|
+| A01 | exact | 1 | yes | 1 | yes | 1 | yes | 1 | yes |
+| A02 | exact | 1 | yes | 1 | yes | 0 | yes | 1 | yes |
+| A03 | reworded | 0 | no | 0 | no | 1 | yes | 1 | yes |
+| A04 | table | 1 | yes | 1 | yes | 1 | yes | 1 | yes |
+| A05 | table_across_break | 1 | yes | 1 | yes | 1 | yes | 1 | yes |
+| A06 | reworded | 1 | yes | 1 | yes | 1 | yes | 1 | yes |
+| A07 | exact | 0 | no | 0 | no | 0 | no | 0 | no |
+| A08 | conflict | 0 | yes | 0 | yes | 1 | yes | 1 | yes |
+| A09 | exact | 0 | yes | 0 | yes | 0 | no | 0 | yes |
+| A10 | table | 1 | yes | 1 | yes | 1 | yes | 1 | yes |
+| P01 | partial | 0 | no | 0 | no | 0 | no | 0 | no |
+| **total of 11** | | **6** | **8** | **6** | **8** | **7** | **8** | **8** | **9** |
+
+- **Row 3 (0.73) against Row 2 (0.64): 8 against 7 of 11, one question. That is a tie**, and Row 2's own runs gave 7, 7 and 6. Against Rows 1 and 1b (6 of 11) the gap is two questions: small, still within noise for 11 questions; not a proven win.
+- **Gained against Row 2:** A02 (the keyword list brought `one_on_one_notes.md#1` in at rank 2 beside the checklist document). **Lost:** none. A03 and A08 stayed found (meaning list carried them). A09 now has the phrase in a chunk (answer yes) but not on the expected page.
+- **Why it moved:** the two lists miss different questions (keyword got A02, meaning got A03 and A08), and rank fusion keeps what both rank well plus one from each side.
+- **A07 and P01 are real misses for every row** (the phrase is in no top-4 chunk). A09's page credit stays 0 in every row.
+- **Does hybrid earn its cost?** Cost: one extra Pinecone keyword query per question (no model call; the embedding is already paid for) and about 15 lines of code. Gain: one question, inside the noise. On this evidence: not proven. It does no harm and fixes the A02 kind of miss, but I cannot call it better than meaning search.

@@ -10,7 +10,7 @@ The starter can only search by shared words. In this milestone you build
 search by meaning, measure it, then add one improvement and measure again.
 """
 
-from helpers import config
+from helpers import config, pinecone_calls
 from helpers.shapes import Chunk
 from pipeline import embed, store
 
@@ -76,7 +76,20 @@ def search_improved(question: str, k: int) -> list[Chunk]:
     For a reranker, first add a line to .env that names the model, like
     RERANK_MODEL=qwen/qwen3-reranker-8b. Not every provider has a reranker.
 
-    Starter version: not built yet.
+    Built: hybrid, merged by reciprocal rank fusion (constant 60).
     """
-    raise NotImplementedError('search_improved is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" or "meaning" in settings.toml.')
+    candidates = 10  # fetch more than k from each list, so a chunk ranked 6th by one search can still win
+    meaning_list = search_by_meaning(question, candidates)
+    keyword_list = pinecone_calls.search_by_keyword(question, candidates)
+
+    fused: dict[str, float] = {}  # chunk id -> sum of 1 / (60 + rank) over the lists it is in
+    by_id: dict[str, Chunk] = {}
+    for ranked in (meaning_list, keyword_list):
+        for rank, chunk in enumerate(ranked, start=1):
+            fused[chunk.id] = fused.get(chunk.id, 0.0) + 1 / (60 + rank)
+            by_id.setdefault(chunk.id, chunk)
+
+    best_ids = sorted(fused, key=fused.get, reverse=True)[:k]  # ties keep the meaning list first
+    for chunk_id in best_ids:
+        by_id[chunk_id].score = fused[chunk_id]
+    return [by_id[chunk_id] for chunk_id in best_ids]

@@ -9,10 +9,10 @@ Update before ending any chat.
 SPEC v0.6
 
 ## Last step done
-Step 6 built, recorded and explained back (Row 2 recall 0.64; Rows 1 and 1b 0.55; a tie). Tool renamed to tools/phrase_in_chunk.py (D38). Commit waits for the owner's yes. M1 (d549110) pushed by the owner.
+Step 7 built and recorded (Row 3 hybrid recall 0.73, 8 of 11; Row 2 7 of 11; a tie). Explain-back and commit wait for the owner. Step 6 commit 9ba8c21 is local, not pushed.
 
 ## Next step
-Step 7 in a FRESH chat, start block `engineer_step07_go.md`; work order `docs/work_orders/step_07.md`. Do not start it in the step 6 chat.
+Owner answers the step 7 explain-back (why merge by rank, not score); then LEARNING, commit after the owner's yes; M2 is complete; push 2 from the owner's Terminal after the PM names the commit. Step 8 in a fresh chat.
 
 ## Open items
 - PM: change "dev container" to "venv" in SPEC step 0 and CLAUDE.md.

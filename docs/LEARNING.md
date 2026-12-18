@@ -82,6 +82,16 @@ Concepts and interview answers, added after each explain-back (newest last). One
 - **A sharper version:** An embedding is the **vector itself**: a point in one model's space where similar meanings sit close. **Chunks and question are both embedded with the same model**, because each model has its own space; mixed models give meaningless distances. Retrieval then ranks by cosine similarity; passing the chunks to the answer model is a **separate step** (generation). Use keyword search for **exact strings** (names, codes, numbers); precision is a score, not the reason.
 - **How it would be said in a team:** "Meaning search ties keyword on recall here; we'd run both and merge."
 
+### Hybrid search and rank fusion (step 7, 2026-12-18)
+- **In plain words:** Hybrid search runs a keyword search and a search by meaning, then merges the two lists. **Reciprocal rank fusion (RRF)** gives each chunk `1 / (60 + rank)` in each list it appears in and adds the points; the top chunks by total are kept. The merge uses **positions only**, not scores.
+- **Example from this project:** Row 3 (`row3-hybrid`) found 8 of 11 right pages against Row 2's 7 of 11 (wobble 7, 7, 6): a tie. It gained A02 (keyword brought in `one_on_one_notes.md#1`) and lost nothing. A07 and P01 stayed misses.
+- **Trade-off:** **Covers what either search finds alone** against **ignoring how strong each match was**, plus one extra query per question. Gain here: one question, inside the noise.
+- **How it can fail:** Both lists miss in the same way (A07, P01); a good chunk below rank 10 in both lists; the same chunk fetched by both takes one slot, so identical text in different chunks can still crowd the top 4. Check by reading the Row 3 table and the four-row comparison.
+- **Interview question:** Why merge two search lists by rank and not by score?
+- **My answer (my own words):** "the keyword and meaning search use different scales we can't compare them on score. but we can on rank as both are ranked, so we combine the two to get a single rank with a hybrid model that combines and provides a new ranking taking into consideration their existing rank"
+- **A sharper version:** The two scores measure different things (word rarity against vector closeness), so adding them lets one search dominate. Ranks are comparable. It is not a model but a **formula** (`1/(60+rank)` per list, added). The cost: it throws away match strength, and a tie against meaning search is a valid result.
+- **How it would be said in a team:** "We fuse the two result lists by rank (RRF); hybrid tied meaning search on our 11 questions."
+
 ## Entry template
 ### <Concept> (step N, date)
 - **In plain words:**

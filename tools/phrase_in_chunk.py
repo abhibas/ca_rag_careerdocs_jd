@@ -28,7 +28,29 @@ def has_phrase(chunks, phrase: str) -> bool:
     return any(phrase.lower() in chunk.text.lower() for chunk in chunks)
 
 
+def main_row3() -> None:
+    """Row 3 only (hybrid): 13 question embeddings, 0 chat calls. Rows 1, 1b, 2 come from step 6."""
+    questions, k = load()
+    print("ADVISORY: answer-in-chunk is not recall and is not in results.csv.\n")
+    print("| id | kind | R3 page | R3 answer |")
+    print("|---|---|---|---|")
+    page = answer = scored = 0
+    for question in questions:
+        found = retrieve.search_improved(question.question, k)
+        recall = retrieval_scores(found, question.sources)[0]
+        has = has_phrase(found, question.expected_phrase) if question.sources else None
+        if question.sources:
+            scored += 1
+            page += 1 if recall and recall > 0 else 0
+            answer += 1 if has else 0
+        print(f"| {question.id} | {kind_of(question.notes)} | {'n/a' if recall is None else f'{recall:.0f}'} | {'n/a' if has is None else ('yes' if has else 'no')} |")
+    print(f"\nRow 3: right page {page} of {scored}; answer phrase in a top-{k} chunk {answer} of {scored}")
+    print(f"Embedding and chat requests made by this script: {dict(models.requests)}")
+
+
 def main() -> None:
+    if "--row3" in sys.argv:
+        return main_row3()
     questions, k = load()
     bm25 = BM25(build_chunks())
     rows = {

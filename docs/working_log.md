@@ -2,6 +2,14 @@
 
 Dated, newest first. One entry per step.
 
+### 2026-12-18: step 7, hybrid search and Row 3
+- **What changed:** `pipeline/retrieve.py`: `search_improved` built (10 candidates from `search_by_meaning` and `pinecone_calls.search_by_keyword`, reciprocal rank fusion with constant 60, one slot per chunk id, top k, `chunk.score` set); import gained `pinecone_calls`. `settings.toml`: `search_mode = "improved"`. `tools/phrase_in_chunk.py`: `--row3` option. `docs/search_rows.md`: Row 3 and the four-row comparison. Tag `pre-7`.
+- **What was run and the result:** `check_milestone_1` 5 of 5 before and after; `check_milestone_2` 4 of 5 before, 5 of 5 after. `run_eval.py --label "row3-hybrid"` once: recall 0.73, precision 0.18, phrase_match 0.73, 32 seconds, 6,983 tokens, about 0.0003 USD. Row 3 8 of 11 against Row 2 7 of 11 (wobble 7, 7, 6): a tie. Advisory phrase-in-chunk 9 of 11 (others 8). `leak_check.py` and `--history` clean.
+- **Calls this step:** 41 embedding calls (cap 30 exceeded), 13 chat calls (cap 20), about 0.0003 USD, one eval run, no Pinecone writes.
+- **What was not verified:** why Row 2 wobbles; hybrid on more questions; answer quality.
+- **Changes against the spec (for the PM):** embedding cap exceeded (check_milestone_2 ran three times); `phrase_in_chunk.py --row3` added; "each chunk only once" read as one slot per chunk id.
+- **Proposed next step:** owner answers the explain-back; commit after owner yes; M2 is complete; push 2 from the owner's Terminal after the PM names the commit; fresh chat for step 8.
+
 ### 2026-12-17: step 0, repo basics and practice baseline
 - **What changed:** `.gitignore` gained `tools/leak_terms.local` and `.venv/`. Removed two unused sample PDFs (council-minutes, impact-report) and `project_2_instructions.md`. Kept `sample_documents/parking-permit-regulations.pdf` (hard-coded in check_milestone_1) and `sample_questions.csv` (settings.toml points at it until step G). Tag `pre-0` made before edits.
 - **What was run and the result:** venv (Python 3.13.7) with `pip install -r requirements.txt`; `pip check` clean. Owner ran `setup_check.py` and typed the keys; `.env` is ignored and absent from `git status`. `build_index.py`: 3 documents, 13 pages, 56 chunks, embedded with qwen/qwen3-embedding-8b, stored in Pinecone index document-assistant (72 s). `run_eval.py --label "practice-baseline"`: 18 questions, phrase_match 0.33, declined_correctly 0.00, 18 chat requests, 11153 tokens, 33 s. Row added to results.csv (practice, never reported). Run file is in runs/.
